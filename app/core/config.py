@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     database_url: Optional[str] = None
     openai_api_key: Optional[str] = None
     app_name: str = "DataSentinel"
-    app_version: str = "1.0.0"
+    app_version: str = "1.1.0"
 
     class Config:
         env_file = ".env"

@@ -8,6 +8,22 @@ DataSentinel is a multi-agent system that autonomously discovers database schema
 
 ---
 
+## Supported Databases
+
+| Database              | Status     | Driver / Notes                          |
+|-----------------------|------------|-----------------------------------------|
+| **SQLite**            | Full       | Built-in (demo + file)                  |
+| **PostgreSQL**        | Full       | `psycopg2`                              |
+| **MySQL / MariaDB**   | Full       | `pymysql`                               |
+| **Microsoft SQL Server** | Full    | `pyodbc` + ODBC Driver                  |
+| **Oracle**            | Full       | `oracledb`                              |
+| **Snowflake**         | Full       | `snowflake-sqlalchemy`                  |
+
+By default the app runs in **Demo Mode** using an in-memory SQLite database with sample data.  
+Just set `DATABASE_URL` in `.env` to connect to any of the databases above.
+
+---
+
 ## Key Features
 
 - **Multi-Agent Architecture**
@@ -27,10 +43,58 @@ DataSentinel is a multi-agent system that autonomously discovers database schema
   - Automatic SQL generation + explanation
   - Transparent agent reasoning traces
 
-- **Extensible Design**
-  - Easy to plug in real databases (PostgreSQL, SQL Server, MySQL, etc.)
-  - Ready for real MCP server integration
-  - Clean separation of agents, tools, and UI
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/arunrajuuuu/datasentinel.git
+cd datasentinel
+
+python -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+
+pip install -r requirements.txt
+
+# Run with demo data (no setup needed)
+streamlit run app/ui/streamlit_app.py
+```
+
+---
+
+## Connecting to Real Databases
+
+1. Copy the example env file:
+
+```bash
+cp .env.example .env
+```
+
+2. Set your connection string:
+
+```env
+DEMO_MODE=false
+
+# PostgreSQL
+DATABASE_URL=postgresql+psycopg2://user:password@localhost:5432/mydb
+
+# MySQL
+DATABASE_URL=mysql+pymysql://user:password@localhost:3306/mydb
+
+# SQL Server
+DATABASE_URL=mssql+pyodbc://user:password@localhost:1433/mydb?driver=ODBC+Driver+18+for+SQL+Server
+
+# Oracle
+DATABASE_URL=oracle+oracledb://user:password@localhost:1521/?service_name=ORCL
+
+# Snowflake
+DATABASE_URL=snowflake://user:password@account/database/schema?warehouse=COMPUTE_WH
+
+# SQLite file
+DATABASE_URL=sqlite:///./data/mydata.db
+```
+
+3. Restart the app.
 
 ---
 
@@ -44,39 +108,7 @@ Orchestrator Agent
     ├── Quality Agent     → profiles data, detects anomalies
     └── Query Agent       → NL → SQL → results + explanation
     ↓
-MCP-Style Tools (Database, Profiler, Executor)
-```
-
----
-
-## Tech Stack
-
-- Python 3.11+
-- LangGraph / Custom Agent Loop
-- FastAPI (optional backend)
-- Streamlit (interactive UI)
-- SQLAlchemy
-- Pydantic
-- SQLite (demo) + ready for real databases
-
----
-
-## Quick Start
-
-```bash
-# Clone
-git clone https://github.com/arunrajuuuu/datasentinel.git
-cd datasentinel
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the Streamlit app
-streamlit run app/ui/streamlit_app.py
+Multi-Database Tool Layer (SQLAlchemy)
 ```
 
 ---
@@ -87,21 +119,10 @@ streamlit run app/ui/streamlit_app.py
 datasentinel/
 ├── app/
 │   ├── agents/           # Multi-agent system
-│   │   ├── orchestrator.py
-│   │   ├── schema_agent.py
-│   │   ├── quality_agent.py
-│   │   └── query_agent.py
-│   ├── tools/            # MCP-style tools
-│   │   ├── database.py
-│   │   ├── profiler.py
-│   │   └── executor.py
-│   ├── core/
-│   │   ├── state.py
-│   │   └── config.py
-│   └── ui/
-│       └── streamlit_app.py
-├── mcp_servers/          # Example MCP server stubs
-├── data/                 # Sample data
+│   ├── tools/            # Database, Profiler, Executor
+│   ├── core/             # Config & shared state
+│   └── ui/               # Streamlit interface
+├── mcp_servers/          # Future real MCP servers
 ├── requirements.txt
 └── README.md
 ```
@@ -110,22 +131,12 @@ datasentinel/
 
 ## Example Queries
 
-- "What tables are available in the database?"
-- "Show me the schema of the customers table"
-- "Are there any data quality issues in the orders table?"
-- "How many orders were placed last month?"
+- "What tables are available?"
+- "Show me the schema of the orders table"
+- "Are there any data quality issues in the customers table?"
+- "How many orders were completed?"
 - "Which customers have the highest total spend?"
-
----
-
-## Roadmap / Extension Ideas
-
-- [ ] Real MCP server implementation
-- [ ] Support for PostgreSQL, SQL Server, Snowflake
-- [ ] Persistent data catalog
-- [ ] Automated quality rule suggestions
-- [ ] Multi-database federation
-- [ ] Authentication & role-based access
+- "Show pending orders"
 
 ---
 
@@ -133,7 +144,7 @@ datasentinel/
 
 **Arvaraju Arunraju**  
 AI Engineer / Python Developer  
-[Portfolio](https://arunrajuuuu.github.io/arunraju-portfolio/) · [GitHub](https://github.com/arunrajuuuu) · [LinkedIn](https://www.linkedin.com/in/arvarajuarunraju)
+[Portfolio](https://arunrajuuuu.github.io/arunraju-portfolio/) · [GitHub](https://github.com/arunrajuuuu)
 
 ---
 
